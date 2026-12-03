@@ -125,6 +125,35 @@ button {
   height: 26px;
 }
 
+/* Organisation logo (JPG on white) presented on a white tile */
+.header__org {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: clamp(56px, 6vw + 30px, 72px);
+  aspect-ratio: 135 / 171;
+  box-sizing: content-box;
+  padding: 3px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.header__org img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.header__text {
+  min-width: 0;
+}
+
 .header__logo::after {
   content: '';
   position: absolute;
@@ -163,7 +192,9 @@ button {
 }
 
 .stage {
-  --wheel: clamp(240px, min(calc(100vw - 2 * var(--gutter) - 4px), calc(100dvh - 330px)), 620px);
+  /* Portrait: header + controls + footer take ~490px; the wheel gets the rest
+     (never below 280px — very short phones scroll instead of shrinking it). */
+  --wheel: clamp(280px, min(calc(100vw - 2 * var(--gutter) - 4px), calc(100dvh - 490px)), 620px);
   width: 100%;
   display: grid;
   place-items: center;
@@ -1365,6 +1396,17 @@ button {
    Responsive
    ========================================================================== */
 
+/* Phones: keep the header compact so the wheel + controls fit one screen */
+@media (max-width: 640px) {
+  .header {
+    padding-top: 14px;
+  }
+  .header__org {
+    height: 46px;
+    border-radius: 10px;
+  }
+}
+
 /* Small phones */
 @media (max-width: 380px) {
   :root {
@@ -1376,6 +1418,10 @@ button {
   .header__logo {
     width: 38px;
     height: 38px;
+  }
+  .header__org {
+    height: 42px;
+    border-radius: 9px;
   }
   .btn--tile {
     font-size: 0.64rem;
@@ -1507,6 +1553,11 @@ button {
 @media (max-height: 520px) and (orientation: landscape) {
   .header {
     padding: 8px 0 4px;
+  }
+  .header__org {
+    height: 42px;
+    padding: 2px;
+    border-radius: 8px;
   }
   .header__subtitle,
   .footer {
