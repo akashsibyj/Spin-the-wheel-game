@@ -15,7 +15,7 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    console.error('[Emergency Code Spin] crashed:', error, info?.componentStack);
+    console.error('[Emergency Codes] crashed:', error, info?.componentStack);
   }
 
   handleReload = () => window.location.reload();

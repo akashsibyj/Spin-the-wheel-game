@@ -1,4 +1,4 @@
-# Emergency Code Spin
+# Emergency Codes · Spin and Win
 
 A responsive React spin-the-wheel game for practising hospital emergency codes at a booth.
 

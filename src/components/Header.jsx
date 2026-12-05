@@ -48,8 +48,8 @@ export default function Header() {
       <div className="header__brand">
         <OrgLogo />
         <div className="header__text">
-          <h1 className="header__title">Emergency Code Spin</h1>
-          <p className="header__subtitle">Spin · name the code · reveal the answer</p>
+          <h1 className="header__title">Emergency Codes</h1>
+          <p className="header__subtitle">Spin and Win</p>
         </div>
       </div>
     </header>
